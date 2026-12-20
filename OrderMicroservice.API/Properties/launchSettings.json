@@ -3,6 +3,7 @@
     "http": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "swagger",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "MONGODB_HOST": "localhost",
@@ -14,12 +15,12 @@
         "ProductsMicroservicePort": "8080"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5043",
-      "launchUrl": "swagger"
+      "applicationUrl": "http://localhost:5043"
     },
     "https": {
       "commandName": "Project",
       "launchBrowser": true,
+      "launchUrl": "swagger",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "MONGODB_HOST": "localhost",
@@ -31,8 +32,7 @@
         "ProductsMicroservicePort": "8080"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "https://localhost:7059;http://localhost:5043",
-      "launchUrl": "swagger"
+      "applicationUrl": "https://localhost:7059;http://localhost:5043"
     },
     "IIS Express": {
       "commandName": "IISExpress",
@@ -58,5 +58,13 @@
       "useSSL": true
     }
   },
-  "$schema": "https://json.schemastore.org/launchsettings.json"
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:54147/",
+      "sslPort": 44312
+    }
+  }
 }
