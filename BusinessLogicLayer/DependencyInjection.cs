@@ -5,6 +5,7 @@ using eCommerce.OrdersMicroservice.BusinessLogicLayer.Validators;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StackExchange.Redis;
 
 namespace eCommerce.ordersMicroservice.BusinessLogicLayer;
 
@@ -17,6 +18,12 @@ public static class DependencyInjection
         services.AddAutoMapper(cfg => { }, typeof(OrderAddRequestToOrderMappingProfile).Assembly);
 
         services.AddScoped<IOrdersService,  BusinessLogicLayer.Services.OrdersService>();
+     
+        services.AddStackExchangeRedisCache(options =>
+        {
+            options.Configuration = $"{configuration["REDIS_HOST"]}:{configuration["REDIS_PORT"]}";
+        });
+     
         return services;
-  }
+    }
 }

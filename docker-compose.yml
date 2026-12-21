@@ -12,6 +12,8 @@ services:
      - UsersMicroservicePort=9090
      - ProductsMicroserviceName=products-microservice
      - ProductsMicroservicePort=8080
+     - REDIS_HOST=redis
+     - REDIS_PORT=6379
     ports:
      - "7000:8080"
     networks:
@@ -88,7 +90,25 @@ services:
     - ../postgres-init:/docker-entrypoint-initdb.d
    networks:
     - users-postgres-network
+  
+  redis:
+   image: redis:8.12.2
+   ports:
+    - "6379:6379"
+   volumes:
+    - c:/microservice/redis-cache:/data
+   networks:
+    - ecommerce-network
 
+  apigateway:
+   image: apigateway
+   build:
+    context: .
+    dockerfile: ApiGateway/Dockerfile
+   ports:
+    - "4000:8080"
+   networks:
+    - ecommerce-network
 
 networks:
  orders-mongodb-network:
