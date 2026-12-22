@@ -37,7 +37,7 @@ public class ProductsMicroserviceClient
                 ProductDTO? productFromCache = JsonSerializer.Deserialize<ProductDTO>(cachedProduct);
                 return productFromCache;
             }
-            HttpResponseMessage response = await _httpClient.GetAsync($"/api/products/search/product-id/{productID}");
+            HttpResponseMessage response = await _httpClient.GetAsync($"/gateway/products/search/product-id/{productID}");
 
             if (!response.IsSuccessStatusCode)
             {
